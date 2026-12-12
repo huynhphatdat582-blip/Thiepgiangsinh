@@ -1,0 +1,1347 @@
+/* =========================================
+   CHRISTMAS BOOK CARD - FINAL VERSION
+========================================= */
+
+/* 1. CẤU HÌNH CHUNG */
+
+#wish-overlay {
+  --book-paper: #f6ecd6;
+  --book-red: #921f36;
+  --book-gold: #bd9655;
+  --book-ink: #59412e;
+
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+
+  padding: 28px 22px;
+
+  overflow-x: hidden;
+  overflow-y: auto;
+
+  background: radial-gradient(
+    ellipse at center,
+    rgba(14, 25, 23, 0.25),
+    rgba(4, 8, 16, 0.82)
+  );
+
+  backdrop-filter: blur(9px);
+  -webkit-backdrop-filter: blur(9px);
+}
+
+#wish-overlay[hidden] {
+  display: none !important;
+}
+
+#wish-overlay * {
+  box-sizing: border-box;
+}
+
+/* 2. KHUNG HIỂN THỊ THIỆP */
+
+#wish-overlay #wish-card.xmas-book-dialog {
+  position: relative;
+
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+
+  width: min(920px, 100%);
+  min-width: 0;
+  max-width: 920px;
+
+  height: auto;
+  max-height: none;
+
+  flex-shrink: 0;
+
+  gap: 15px;
+  padding: 0;
+  margin: auto 0;
+
+  border: none;
+  border-radius: 0;
+
+  background: transparent;
+  box-shadow: none;
+
+  overflow: visible;
+  outline: none;
+
+  text-align: center;
+}
+
+#wish-overlay #wish-card::before {
+  display: none;
+  content: none;
+}
+
+/* 3. BÌA QUYỂN SÁCH */
+
+#wish-card #export-card.xmas-book {
+  position: relative;
+
+  display: grid;
+
+  grid-template-columns:
+    minmax(0, 1fr)
+    12px
+    minmax(0, 1fr);
+
+  width: 100%;
+  min-width: 0;
+
+  min-height: 460px;
+
+  padding: 10px;
+
+  border: 1px solid #b88e50;
+  border-radius: 16px;
+
+  background: linear-gradient(145deg, #962e42, #5d1429);
+
+  box-shadow:
+    0 24px 65px rgba(0, 0, 0, 0.5),
+    0 0 35px rgba(245, 192, 105, 0.13);
+
+  perspective: 1800px;
+
+  overflow: hidden;
+
+  color-scheme: light;
+}
+
+/* 4. HAI TRANG GIẤY */
+
+#export-card .xmas-book-page {
+  position: relative;
+
+  display: flex;
+  flex-direction: column;
+
+  min-width: 0;
+  min-height: 460px;
+
+  color: var(--book-ink);
+
+  overflow: hidden;
+
+  backface-visibility: hidden;
+
+  transform-style: preserve-3d;
+}
+
+/* Trang bên trái */
+
+#export-card .xmas-page-left {
+  border-radius: 9px 2px 2px 9px;
+
+  background: linear-gradient(90deg, #fff8e9 0%, #f7ecd6 75%, #e0cdb0 100%);
+
+  box-shadow: inset -14px 0 25px rgba(87, 53, 22, 0.1);
+
+  transform-origin: right center;
+}
+
+/* Trang bên phải */
+
+#export-card .xmas-page-right {
+  border-radius: 2px 9px 9px 2px;
+
+  background: linear-gradient(90deg, #e0cdb0 0%, #f7ecd6 25%, #fff8e9 100%);
+
+  box-shadow: inset 14px 0 25px rgba(87, 53, 22, 0.1);
+
+  transform-origin: left center;
+}
+
+/* 5. VIỀN VÀNG TRANG GIẤY */
+
+#export-card .xmas-page-border {
+  position: absolute;
+
+  inset: 13px;
+
+  border: 1px solid #b9955977;
+  border-radius: 6px;
+
+  pointer-events: none;
+}
+
+#export-card .xmas-page-border::after {
+  content: "";
+
+  position: absolute;
+  inset: 4px;
+
+  border: 1px solid #b9955929;
+  border-radius: 4px;
+}
+
+/* 6. HỌA TIẾT BỐN GÓC */
+
+#export-card .xmas-corner {
+  position: absolute;
+
+  z-index: 2;
+
+  width: 24px;
+  height: 24px;
+
+  display: grid;
+  place-items: center;
+
+  color: #b58c4e;
+
+  font-family: Georgia, serif;
+  font-size: 23px;
+  line-height: 1;
+
+  pointer-events: none;
+}
+
+#export-card .corner-tl {
+  top: 15px;
+  left: 15px;
+  transform: rotate(-45deg);
+}
+
+#export-card .corner-tr {
+  top: 15px;
+  right: 15px;
+  transform: rotate(45deg);
+}
+
+#export-card .corner-bl {
+  bottom: 15px;
+  left: 15px;
+  transform: rotate(-135deg);
+}
+
+#export-card .corner-br {
+  bottom: 15px;
+  right: 15px;
+  transform: rotate(135deg);
+}
+
+/* 7. NỘI DUNG BÊN TRONG TRANG */
+
+#export-card .xmas-page-content {
+  position: relative;
+
+  z-index: 1;
+
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+
+  flex: 1;
+
+  width: 100%;
+  min-width: 0;
+
+  padding: 29px 30px 20px;
+
+  text-align: center;
+}
+
+/* 8. GÁY QUYỂN SÁCH */
+
+#export-card .xmas-book-spine {
+  position: relative;
+
+  display: block;
+
+  background: linear-gradient(
+    90deg,
+    #c5ad8c,
+    #9a7d5a 25%,
+    #755b40 50%,
+    #9a7d5a 75%,
+    #c5ad8c
+  );
+
+  box-shadow: inset 0 0 12px rgba(0, 0, 0, 0.24);
+}
+
+/* 9. DÒNG CHỮ TRANG TRÍ */
+
+#export-card .xmas-small-title {
+  margin: 0 0 12px;
+
+  color: #98723a;
+
+  font-family: Georgia, serif;
+  font-size: 10px;
+  font-weight: 600;
+
+  letter-spacing: 0.19em;
+
+  text-align: center;
+  text-transform: uppercase;
+
+  overflow-wrap: anywhere;
+}
+
+#export-card .xmas-photo-decoration {
+  color: #ba914c;
+
+  margin: 0 0 16px;
+
+  font-size: 15px;
+}
+
+/* 10. KHUNG ẢNH POLAROID */
+
+#export-card .xmas-polaroid {
+  position: relative;
+
+  width: min(255px, 90%);
+
+  flex-shrink: 0;
+
+  margin: 0 auto 15px;
+
+  padding: 9px 9px 0;
+
+  background: #fffdf6;
+
+  border: 1px solid #d8c9af;
+  border-radius: 3px;
+
+  box-shadow:
+    0 9px 20px rgba(73, 48, 25, 0.19),
+    0 2px 5px rgba(73, 48, 25, 0.08);
+
+  transform: rotate(-3deg);
+
+  transition: transform 0.3s ease;
+}
+
+#export-card .xmas-polaroid:hover {
+  transform: rotate(0deg);
+}
+
+/* Vùng hiển thị ảnh */
+
+#export-card .xmas-photo-slot {
+  position: relative;
+
+  width: 100%;
+
+  aspect-ratio: 4 / 5;
+
+  background: #e8dfce;
+
+  border-radius: 2px;
+
+  overflow: hidden;
+}
+
+/* 11. ẢNH CÁ NHÂN */
+
+#export-card #book-photo-preview {
+  display: block;
+
+  width: 100%;
+  height: 100%;
+
+  object-fit: cover;
+  object-position: center;
+
+  cursor: pointer;
+}
+
+/* Khi chưa chọn ảnh */
+
+#export-card #book-photo-placeholder {
+  position: absolute;
+
+  inset: 0;
+
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+
+  gap: 9px;
+
+  width: 100%;
+  height: 100%;
+
+  padding: 12px;
+
+  border: none;
+  border-radius: 0;
+
+  background: linear-gradient(145deg, #ece5d8, #ddd2be);
+
+  color: #8a7354;
+
+  text-align: center;
+
+  cursor: pointer;
+
+  transition: background 0.25s ease;
+}
+
+#export-card #book-photo-placeholder:hover {
+  background: #ded0b8;
+}
+
+#export-card .xmas-photo-placeholder strong {
+  font-size: 13px;
+  font-weight: 600;
+}
+
+#export-card .xmas-photo-placeholder small {
+  font-size: 10px;
+  line-height: 1.5;
+
+  opacity: 0.85;
+}
+
+#export-card .xmas-camera-icon {
+  display: block;
+  font-size: 30px;
+}
+
+#book-photo-preview[hidden],
+#book-photo-placeholder[hidden],
+#book-photo-input[hidden] {
+  display: none !important;
+}
+
+/* 12. CHÚ THÍCH BÊN DƯỚI ẢNH */
+
+#export-card .xmas-photo-caption {
+  padding: 12px 3px;
+
+  font-family: Georgia, serif;
+
+  font-size: 14px;
+  font-style: italic;
+
+  color: #957244;
+}
+
+/* 13. DÒNG CHỮ KỶ NIỆM */
+
+#export-card .xmas-memory-text {
+  margin: 10px 0 15px;
+
+  color: #927042;
+
+  font-family: Georgia, serif;
+  font-size: 14px;
+  font-style: italic;
+
+  line-height: 1.6;
+
+  overflow-wrap: anywhere;
+}
+
+/* 14. SỐ TRANG */
+
+#export-card .xmas-page-number {
+  margin-top: auto;
+
+  padding-top: 10px;
+
+  font-family: Georgia, serif;
+  font-size: 11px;
+
+  color: #ae8d59;
+
+  letter-spacing: 0.12em;
+}
+
+/* 15. TRANG LỜI CHÚC */
+
+#export-card .xmas-page-right .xmas-page-content {
+  justify-content: center;
+
+  padding-top: 35px;
+}
+
+/* Ngôi sao đầu trang */
+
+#export-card .xmas-top-stars {
+  margin: 0 0 12px;
+
+  color: #ba8e42;
+
+  font-size: 24px;
+}
+
+/* 16. TIÊU ĐỀ MERRY CHRISTMAS */
+
+#wish-card #export-card #wish-title {
+  display: block;
+
+  width: 100%;
+  min-width: 0;
+
+  margin: 4px 0 0;
+
+  font-family: Georgia, "Times New Roman", serif;
+
+  font-size: clamp(30px, 5vw, 62px);
+
+  font-weight: 400;
+  font-style: italic;
+
+  line-height: 1.04;
+  letter-spacing: -0.045em;
+
+  color: #9b2038;
+
+  text-shadow: none;
+
+  text-align: center;
+
+  white-space: normal;
+
+  overflow-wrap: anywhere;
+}
+
+#wish-card #export-card #wish-title span {
+  display: block;
+}
+
+/* 17. ĐƯỜNG KẺ TRANG TRÍ */
+
+#export-card .xmas-divider {
+  display: flex;
+
+  align-items: center;
+  justify-content: center;
+
+  width: 85%;
+
+  gap: 12px;
+
+  margin: 20px auto;
+
+  color: #b58a42;
+
+  font-size: 14px;
+}
+
+#export-card .xmas-divider span {
+  flex: 1;
+
+  max-width: 90px;
+  height: 1px;
+
+  background: linear-gradient(90deg, transparent, #bc9759);
+}
+
+#export-card .xmas-divider span:last-child {
+  transform: rotate(180deg);
+}
+
+/* 18. TÊN NGƯỜI NHẬN */
+
+#export-card .xmas-recipient {
+  width: 100%;
+
+  margin: 0 0 15px;
+
+  font-family: Georgia, serif;
+
+  font-size: 16px;
+  font-style: italic;
+
+  color: #92253d;
+
+  overflow-wrap: anywhere;
+}
+
+#export-card #book-recipient-preview {
+  font-weight: 700;
+  color: #92253d;
+}
+
+/* 19. LỜI CHÚC GIÁNG SINH */
+
+#wish-card #export-card #wish-text {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  width: 100%;
+  min-width: 0;
+  max-width: 100%;
+
+  min-height: 100px;
+  height: auto;
+
+  margin: 0 auto;
+
+  padding: 0 4px;
+
+  color: #59412e;
+
+  font-family: Georgia, "Times New Roman", serif;
+
+  font-size: 19px;
+  font-weight: 400;
+
+  line-height: 1.8;
+
+  text-align: center;
+
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+/* 20. CHỮ KÝ NGƯỜI GỬI */
+
+#export-card .xmas-signature {
+  display: flex;
+  flex-direction: column;
+
+  align-items: center;
+
+  width: 100%;
+
+  gap: 5px;
+
+  margin: 23px 0 0;
+
+  font-family: Georgia, serif;
+
+  font-size: 15px;
+  font-style: italic;
+
+  color: #997440;
+
+  overflow-wrap: anywhere;
+}
+
+#export-card #book-sender-preview {
+  max-width: 100%;
+
+  color: #90233b;
+
+  font-size: 21px;
+  font-weight: 600;
+
+  overflow-wrap: anywhere;
+}
+
+/* 21. TRANG TRÍ CUỐI THIỆP */
+
+#export-card .xmas-bottom-decoration {
+  margin: 20px 0 5px;
+
+  color: #b58a42;
+
+  font-size: 14px;
+
+  letter-spacing: 0.1em;
+}
+
+/* 22. THANH CÔNG CỤ NGOÀI THIỆP */
+
+#wish-card .xmas-book-toolbar {
+  position: relative;
+
+  display: flex;
+  flex-direction: column;
+
+  align-items: center;
+
+  width: 100%;
+
+  gap: 12px;
+
+  padding: 15px;
+
+  border: 1px solid #f9d99a30;
+  border-radius: 14px;
+
+  background: rgba(12, 25, 28, 0.85);
+
+  box-shadow: 0 12px 25px rgba(0, 0, 0, 0.22);
+
+  backdrop-filter: blur(10px);
+
+  color-scheme: dark;
+}
+
+/* Hàng chọn ảnh và nhập tên */
+
+#wish-card .xmas-form-row {
+  display: flex;
+
+  align-items: flex-end;
+  justify-content: center;
+
+  flex-wrap: wrap;
+
+  width: 100%;
+
+  gap: 12px;
+}
+
+/* Hàng nút điều khiển */
+
+#wish-card .xmas-action-row {
+  display: flex;
+
+  align-items: center;
+  justify-content: center;
+
+  flex-wrap: wrap;
+
+  width: 100%;
+
+  gap: 10px;
+}
+
+/* 23. NHÓM Ô NHẬP TÊN */
+
+#wish-card .xmas-input-group {
+  display: flex;
+  flex-direction: column;
+
+  flex: 1 1 170px;
+
+  max-width: 250px;
+
+  align-items: flex-start;
+
+  gap: 6px;
+
+  min-width: 0;
+}
+
+#wish-card .xmas-input-group label {
+  color: #d6bb8a;
+
+  font-size: 10px;
+  font-weight: 600;
+
+  letter-spacing: 0.08em;
+
+  text-transform: uppercase;
+}
+
+/* 24. Ô NHẬP LIỆU */
+
+#wish-card .xmas-input-group input {
+  display: block;
+
+  width: 100%;
+  min-width: 0;
+
+  height: 42px;
+
+  padding: 0 13px;
+
+  border: 1px solid #f9d99a33;
+  border-radius: 9px;
+
+  background: rgba(255, 255, 255, 0.07);
+
+  color: #fff4dc;
+
+  font: inherit;
+  font-size: 13px;
+
+  outline: none;
+
+  transition:
+    border-color 0.2s ease,
+    box-shadow 0.2s ease;
+}
+
+#wish-card .xmas-input-group input::placeholder {
+  color: #a8a69c;
+}
+
+#wish-card .xmas-input-group input:focus {
+  border-color: #d6b478;
+
+  box-shadow: 0 0 0 3px rgba(230, 187, 100, 0.12);
+}
+
+/* 25. NÚT ĐIỀU KHIỂN */
+
+#wish-card .xmas-toolbar-button {
+  display: flex;
+
+  align-items: center;
+  justify-content: center;
+
+  min-height: 42px;
+
+  padding: 10px 17px;
+
+  border: 1px solid #e2bb7844;
+  border-radius: 9px;
+
+  background: linear-gradient(145deg, #9c2942, #6d192d);
+
+  color: #fff2df;
+
+  font-family: inherit;
+
+  font-size: 12px;
+  font-weight: 600;
+
+  line-height: 1.4;
+
+  white-space: nowrap;
+
+  cursor: pointer;
+
+  transition:
+    transform 0.2s ease,
+    filter 0.2s ease,
+    box-shadow 0.2s ease;
+}
+
+#wish-card .xmas-toolbar-button:hover {
+  transform: translateY(-2px);
+
+  filter: brightness(1.15);
+
+  box-shadow: 0 5px 15px rgba(0, 0, 0, 0.15);
+}
+
+#wish-card .xmas-toolbar-button:active {
+  transform: translateY(0);
+}
+
+#wish-card .xmas-toolbar-button:disabled {
+  opacity: 0.55;
+
+  cursor: wait;
+
+  transform: none;
+}
+
+/* Nút chọn ảnh */
+
+#wish-card #book-choose-photo {
+  background: rgba(255, 255, 255, 0.06);
+
+  border-color: #d6b47866;
+
+  color: #f9ddb0;
+}
+
+/* 26. NÚT LƯU ẢNH THIỆP */
+
+#wish-card #book-save-card.xmas-save-button {
+  background: linear-gradient(135deg, #f4d69b, #d8a951);
+
+  border-color: #edc783;
+
+  color: #51341e;
+
+  font-weight: 700;
+}
+
+/* 27. NÚT ĐÓNG THIỆP */
+
+#wish-overlay #wish-card #close-card.xmas-close {
+  position: absolute;
+
+  top: -13px;
+  right: -13px;
+
+  z-index: 30;
+
+  display: grid;
+  place-items: center;
+
+  width: 40px;
+  height: 40px;
+
+  padding: 0;
+
+  border: 1px solid #e7b57c66;
+  border-radius: 50%;
+
+  background: linear-gradient(145deg, #bb3450, #861b33);
+
+  color: #fff5df;
+
+  font-size: 26px;
+  line-height: 1;
+
+  box-shadow: 0 5px 15px rgba(0, 0, 0, 0.25);
+
+  cursor: pointer;
+
+  transition:
+    transform 0.2s ease,
+    filter 0.2s ease;
+}
+
+#wish-card #close-card.xmas-close:hover {
+  filter: brightness(1.16);
+
+  transform: scale(1.07);
+}
+
+/* 28. THÔNG BÁO TRẠNG THÁI */
+
+#wish-card #card-status {
+  display: block;
+
+  width: 100%;
+
+  min-height: 15px;
+  height: auto;
+
+  margin: 0;
+
+  color: #f9d99a;
+
+  font-size: 12px;
+  line-height: 1.4;
+
+  text-align: center;
+}
+
+#wish-card #card-status:empty {
+  display: none;
+}
+
+/* 29. BỤI SAO XUNG QUANH THIỆP */
+
+#wish-overlay .xmas-card-stars {
+  position: fixed;
+
+  inset: 0;
+
+  overflow: hidden;
+
+  pointer-events: none;
+}
+
+#wish-overlay .xmas-card-stars span {
+  position: absolute;
+
+  display: block;
+
+  color: #ffdf99;
+
+  text-shadow:
+    0 0 8px #ffbf5a,
+    0 0 18px #ffbf5a66;
+
+  animation: xmasCardFloat var(--star-duration, 4s) ease-in-out infinite
+    alternate;
+
+  animation-delay: var(--star-delay, 0s);
+}
+
+@keyframes xmasCardFloat {
+  from {
+    transform: translate(0, 0) rotate(0deg);
+
+    opacity: 0.3;
+  }
+
+  to {
+    transform: translate(12px, -45px) rotate(35deg);
+
+    opacity: 0.9;
+  }
+}
+
+/* 30. RESPONSIVE TABLET */
+
+@media (max-width: 850px) {
+  #wish-overlay {
+    padding: 24px 17px;
+  }
+
+  #wish-overlay #wish-card.xmas-book-dialog {
+    width: 100%;
+  }
+
+  #wish-card #export-card.xmas-book {
+    min-height: 420px;
+
+    grid-template-columns:
+      minmax(0, 1fr)
+      10px
+      minmax(0, 1fr);
+  }
+
+  #export-card .xmas-book-page {
+    min-height: 420px;
+  }
+
+  #export-card .xmas-page-content {
+    padding: 26px 20px 20px;
+  }
+
+  #export-card .xmas-polaroid {
+    width: min(230px, 90%);
+  }
+
+  #wish-card #export-card #wish-title {
+    font-size: clamp(25px, 5.2vw, 48px);
+  }
+
+  #wish-card #export-card #wish-text {
+    font-family: "Times New Roman", Arial, serif;
+    letter-spacing: normal;
+    font-kerning: normal;
+    font-variant-ligatures: normal;
+    font-size: 17px;
+    line-height: 1.7;
+  }
+
+  #export-card .xmas-small-title {
+    font-size: 9px;
+  }
+}
+
+/* 31. RESPONSIVE ĐIỆN THOẠI */
+
+@media (max-width: 600px) {
+  #wish-overlay {
+    padding: 18px 12px;
+  }
+
+  #wish-overlay #wish-card.xmas-book-dialog {
+    gap: 12px;
+  }
+
+  #wish-card #export-card.xmas-book {
+    min-height: 300px;
+
+    grid-template-columns:
+      minmax(0, 1fr)
+      6px
+      minmax(0, 1fr);
+
+    padding: 5px;
+
+    border-radius: 10px;
+  }
+
+  #export-card .xmas-book-page {
+    min-height: 300px;
+  }
+
+  #export-card .xmas-page-content {
+    padding: 20px 10px 12px;
+  }
+
+  #export-card .xmas-page-right .xmas-page-content {
+    padding-top: 20px;
+  }
+
+  #export-card .xmas-page-border {
+    inset: 6px;
+  }
+
+  #export-card .xmas-page-border::after {
+    display: none;
+  }
+
+  #export-card .xmas-corner {
+    width: 14px;
+    height: 14px;
+
+    font-size: 13px;
+  }
+
+  #export-card .corner-tl {
+    top: 7px;
+    left: 7px;
+  }
+
+  #export-card .corner-tr {
+    top: 7px;
+    right: 7px;
+  }
+
+  #export-card .corner-bl {
+    bottom: 7px;
+    left: 7px;
+  }
+
+  #export-card .corner-br {
+    bottom: 7px;
+    right: 7px;
+  }
+
+  #export-card .xmas-small-title {
+    font-size: 7px;
+
+    letter-spacing: 0.1em;
+
+    margin-bottom: 8px;
+  }
+
+  #export-card .xmas-photo-decoration {
+    font-size: 10px;
+
+    margin-bottom: 9px;
+  }
+
+  #export-card .xmas-polaroid {
+    width: 95%;
+
+    padding: 5px 5px 0;
+
+    margin-bottom: 10px;
+  }
+
+  #export-card #book-photo-placeholder {
+    padding: 5px;
+
+    gap: 5px;
+  }
+
+  #export-card .xmas-camera-icon {
+    font-size: 20px;
+  }
+
+  #export-card .xmas-photo-placeholder strong {
+    font-size: 9px;
+  }
+
+  #export-card .xmas-photo-placeholder small {
+    font-size: 8px;
+  }
+
+  #export-card .xmas-photo-caption {
+    padding: 7px 2px;
+
+    font-size: 9px;
+  }
+
+  #export-card .xmas-memory-text {
+    font-size: 10px;
+
+    margin: 5px 0 10px;
+  }
+
+  #export-card .xmas-top-stars {
+    font-size: 16px;
+
+    margin-bottom: 7px;
+  }
+
+  #wish-card #export-card #wish-title {
+    font-size: clamp(18px, 5.8vw, 34px);
+  }
+
+  #export-card .xmas-divider {
+    margin: 11px auto;
+
+    gap: 6px;
+
+    font-size: 10px;
+  }
+
+  #export-card .xmas-recipient {
+    font-size: 11px;
+
+    margin-bottom: 9px;
+  }
+
+  #wish-card #export-card #wish-text {
+    min-height: 0;
+
+    padding: 0;
+
+    font-size: 12px;
+
+    line-height: 1.65;
+  }
+
+  #export-card .xmas-signature {
+    margin-top: 13px;
+
+    font-size: 11px;
+
+    gap: 3px;
+  }
+
+  #export-card #book-sender-preview {
+    font-size: 14px;
+  }
+
+  #export-card .xmas-bottom-decoration {
+    margin: 12px 0 5px;
+
+    font-size: 10px;
+  }
+
+  #export-card .xmas-page-number {
+    font-size: 8px;
+  }
+
+  #wish-card .xmas-book-toolbar {
+    padding: 12px;
+
+    gap: 10px;
+  }
+
+  #wish-card .xmas-form-row,
+  #wish-card .xmas-action-row {
+    display: grid;
+
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+
+    gap: 8px;
+  }
+
+  #wish-card #book-choose-photo {
+    grid-column: 1 / -1;
+  }
+
+  #wish-card .xmas-input-group {
+    width: 100%;
+    max-width: none;
+  }
+
+  #wish-card .xmas-input-group input {
+    font-size: 12px;
+  }
+
+  #wish-card .xmas-toolbar-button {
+    width: 100%;
+
+    padding: 10px 8px;
+
+    white-space: normal;
+
+    font-size: 11px;
+  }
+
+  #wish-card #reopen-gift {
+    grid-column: 1 / -1;
+  }
+
+  #wish-overlay #wish-card #close-card.xmas-close {
+    width: 32px;
+    height: 32px;
+
+    top: -9px;
+    right: -9px;
+
+    font-size: 22px;
+  }
+}
+
+/* 32. CHUẨN HÓA GIAO DIỆN KHI XUẤT PNG */
+
+#wish-card #export-card.book-exporting {
+  width: 900px;
+  max-width: none;
+
+  min-height: 460px;
+
+  grid-template-columns:
+    minmax(0, 1fr)
+    12px
+    minmax(0, 1fr);
+
+  transform: none;
+
+  perspective: none;
+
+  box-shadow: none;
+}
+
+#export-card.book-exporting .xmas-book-page {
+  min-height: 460px;
+
+  transform: none !important;
+
+  opacity: 1 !important;
+
+  backface-visibility: visible;
+}
+
+#export-card.book-exporting .xmas-polaroid {
+  transform: rotate(-3deg);
+
+  transition: none;
+}
+
+#export-card.book-exporting #book-photo-preview {
+  transform: none !important;
+
+  opacity: 1 !important;
+}
+
+/* 33. HỖ TRỢ GIẢM CHUYỂN ĐỘNG */
+
+@media (prefers-reduced-motion: reduce) {
+  #wish-overlay .xmas-card-stars span {
+    animation: none;
+  }
+
+  #export-card .xmas-polaroid,
+  #wish-card .xmas-toolbar-button,
+  #wish-card .xmas-close {
+    transition: none;
+  }
+}
+/* =========================================
+   KHẮC PHỤC FONT TIẾNG VIỆT
+========================================= */
+
+#wish-card #export-card #wish-text,
+#wish-card #export-card .xmas-recipient,
+#wish-card #export-card #book-recipient-preview,
+#wish-card #export-card .xmas-signature,
+#wish-card #export-card #book-sender-preview {
+  font-family: "Noto Serif", serif !important;
+
+  font-synthesis: none;
+  letter-spacing: normal;
+  word-spacing: normal;
+
+  font-kerning: normal;
+  font-variant-ligatures: normal;
+
+  text-rendering: optimizeLegibility;
+}
+
+/* Nội dung lời chúc */
+
+#wish-card #export-card #wish-text {
+  font-weight: 400;
+  font-style: normal;
+  line-height: 1.85;
+}
+
+/* Tên người nhận */
+
+#wish-card #export-card #book-recipient-preview {
+  font-weight: 700;
+  font-style: italic;
+}
+
+/* Tên người gửi */
+
+#wish-card #export-card #book-sender-preview {
+  font-weight: 600;
+  font-style: italic;
+}
+
+/* Ô nhập tên */
+
+#wish-card .xmas-input-group input {
+  font-family: Arial, sans-serif;
+}

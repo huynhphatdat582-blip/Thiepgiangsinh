@@ -1,0 +1,1331 @@
+/* NOEL 3D - CSS HOAN CHINH, GIU NGUYEN CAC PHAN MOI */
+:root {
+  color-scheme: dark;
+  --gold: #f9d99a;
+  --cream: #fff4db;
+  --muted: #b0becb;
+  --glass: rgba(12, 24, 39, 0.68);
+  font-family:
+    Inter,
+    ui-sans-serif,
+    system-ui,
+    -apple-system,
+    "Segoe UI",
+    sans-serif;
+  background: #060c19;
+  color: var(--cream);
+}
+* {
+  box-sizing: border-box;
+}
+body {
+  margin: 0;
+  min-height: 100vh;
+  min-height: 100dvh;
+  overflow: hidden;
+}
+button {
+  font: inherit;
+  color: inherit;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+button:focus-visible {
+  outline: 2px solid #ffe3a1;
+  outline-offset: 4px;
+}
+button:disabled {
+  cursor: wait;
+  opacity: 0.5;
+}
+[hidden] {
+  display: none !important;
+}
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+/* KHONG GIAN THREE.JS */
+#world {
+  position: fixed;
+  inset: 0;
+  background: radial-gradient(
+    ellipse at 50% 63%,
+    #133e3f 0%,
+    #0b1b2c 36%,
+    #060c19 72%
+  );
+}
+#world canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+  touch-action: none;
+  outline: none;
+}
+.vignette {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  background: radial-gradient(
+    ellipse at 50% 50%,
+    transparent 40%,
+    rgba(1, 5, 13, 0.42) 100%
+  );
+  z-index: 1;
+}
+/* HEADER */
+.topbar {
+  position: fixed;
+  z-index: 2;
+  top: max(22px, env(safe-area-inset-top));
+  left: clamp(18px, 4vw, 64px);
+  right: clamp(18px, 4vw, 64px);
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 10px;
+  pointer-events: none;
+}
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 0.19em;
+  color: #fff0d7;
+}
+.brand b {
+  font-weight: 800;
+}
+.brand small {
+  display: block;
+  margin-top: 4px;
+  font-size: 8px;
+  letter-spacing: 0.22em;
+  color: #95aab3;
+}
+.brand-icon {
+  font-size: 34px;
+  color: var(--gold);
+  line-height: 1;
+  text-shadow: 0 0 16px #ffd17d;
+}
+.glass {
+  background: var(--glass);
+  border: 1px solid rgba(231, 212, 171, 0.2);
+  box-shadow:
+    0 10px 35px #0004,
+    inset 0 1px 0 #ffffff0c;
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+}
+.sound {
+  pointer-events: auto;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 14px;
+  font-size: 12px;
+  border-radius: 30px;
+}
+/* MAY PHAT NHAC - KHOI PHUC HIEU UNG CU */
+#music.real-turntable-player {
+  position: fixed;
+  top: auto;
+  bottom: 100px;
+  right: clamp(18px, 4vw, 64px);
+  z-index: 5;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: 150px;
+  padding: 0;
+  gap: 4px;
+  background: transparent;
+  border: none;
+  border-radius: 14px;
+  box-shadow: none;
+  backdrop-filter: none;
+  cursor: pointer;
+  pointer-events: auto;
+  transition:
+    transform 0.35s ease,
+    filter 0.35s ease;
+}
+#music.real-turntable-player:hover {
+  transform: translateY(-3px) scale(1.025);
+}
+#music.real-turntable-player:active {
+  transform: scale(0.97);
+}
+#music .turntable-visual {
+  position: relative;
+  display: block;
+  width: 100%;
+  isolation: isolate;
+  border-radius: 14px;
+  filter: drop-shadow(0 14px 20px rgba(0, 0, 0, 0.5));
+}
+#music .turntable-photo {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 14px;
+  border: 1px solid rgba(249, 217, 154, 0.18);
+  overflow: hidden;
+  user-select: none;
+  -webkit-user-drag: none;
+  pointer-events: none;
+  filter: brightness(0.92) contrast(1.06);
+  transition:
+    filter 0.4s ease,
+    box-shadow 0.4s ease;
+}
+#music:hover .turntable-photo {
+  filter: brightness(1.04) contrast(1.06);
+}
+#music[aria-pressed="true"] .turntable-photo {
+  filter: brightness(1.04) contrast(1.06);
+  box-shadow:
+    0 0 15px rgba(239, 183, 93, 0.12),
+    0 0 35px rgba(239, 183, 93, 0.08);
+}
+#music .vinyl-overlay {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 2;
+  pointer-events: none;
+  overflow: hidden;
+}
+#music .vinyl-rotation {
+  transform-box: view-box;
+  transform-origin: 0px 0px;
+  animation: vinylSpin 1.8s linear infinite;
+  animation-play-state: paused;
+}
+#music[aria-pressed="true"] .vinyl-rotation {
+  animation-play-state: running;
+}
+#music[aria-pressed="false"] .vinyl-rotation {
+  animation-play-state: paused;
+}
+@keyframes vinylSpin {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+#music .vinyl-grooves {
+  opacity: 0;
+  transition: opacity 0.5s ease;
+}
+#music[aria-pressed="true"] .vinyl-grooves {
+  opacity: 1;
+}
+#music .record-reflection {
+  opacity: 0;
+  pointer-events: none;
+  animation: none;
+}
+#music[aria-pressed="true"] .record-reflection {
+  animation: vinylShine 3s ease-in-out infinite;
+}
+@keyframes vinylShine {
+  0%,
+  100% {
+    opacity: 0.15;
+    transform: translateX(-30px);
+  }
+  50% {
+    opacity: 0.65;
+    transform: translateX(25px);
+  }
+}
+#music .music-indicator {
+  position: absolute;
+  right: 6px;
+  bottom: 6px;
+  z-index: 5;
+  width: 24px;
+  height: 24px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  border: 1px solid #f9d99a66;
+  background: rgba(12, 10, 8, 0.6);
+  color: #ffe5ae;
+  font-size: 10px;
+  backdrop-filter: blur(8px);
+  box-shadow:
+    0 0 10px #0005,
+    0 0 15px #e9bc6b15;
+  pointer-events: none;
+  transition: background 0.25s ease;
+}
+#music .play-symbol {
+  display: block;
+}
+#music .pause-symbol {
+  display: none;
+}
+#music[aria-pressed="true"] .play-symbol {
+  display: none;
+}
+#music[aria-pressed="true"] .pause-symbol {
+  display: block;
+}
+#music:hover .music-indicator {
+  background: rgba(150, 100, 35, 0.7);
+}
+#music .music-note {
+  position: absolute;
+  z-index: 6;
+  opacity: 0;
+  pointer-events: none;
+  color: #ffe1a0;
+  font-family: Georgia, serif;
+  text-shadow:
+    0 0 8px #ffd574,
+    0 0 18px #ffbf5555;
+  animation: none;
+}
+#music .note-1 {
+  left: 22%;
+  top: 14%;
+  font-size: 18px;
+}
+#music .note-2 {
+  left: 36%;
+  top: 8%;
+  font-size: 23px;
+}
+#music .note-3 {
+  left: 49%;
+  top: 12%;
+  font-size: 16px;
+}
+#music .note-4 {
+  left: 60%;
+  top: 20%;
+  font-size: 19px;
+}
+#music[aria-pressed="true"] .note-1 {
+  animation: floatMusic 3.2s ease-out infinite;
+}
+#music[aria-pressed="true"] .note-2 {
+  animation: floatMusic 3.8s ease-out infinite 0.7s;
+}
+#music[aria-pressed="true"] .note-3 {
+  animation: floatMusic 3.5s ease-out infinite 1.4s;
+}
+#music[aria-pressed="true"] .note-4 {
+  animation: floatMusic 4s ease-out infinite 2s;
+}
+@keyframes floatMusic {
+  0% {
+    opacity: 0;
+    transform: translate(0, 12px) rotate(-12deg) scale(0.7);
+  }
+  20% {
+    opacity: 0.95;
+  }
+  60% {
+    opacity: 0.7;
+  }
+  100% {
+    opacity: 0;
+    transform: translate(-30px, -65px) rotate(18deg) scale(1.2);
+  }
+}
+#music .player-text {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  width: 100%;
+  text-align: center;
+}
+#music .player-title {
+  display: block;
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 10px;
+  font-style: italic;
+  color: #ffe1a6;
+  line-height: 1.4;
+  letter-spacing: 0.02em;
+  text-shadow: 0 0 10px #ffd89133;
+}
+#music .player-artist {
+  font-size: 8px;
+  color: #ac9e89;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+}
+#music #music-label {
+  display: inline-block;
+  font-size: 10px;
+  font-weight: 500;
+  color: #fff0d0;
+  margin-top: 3px;
+  padding: 3px 10px;
+  border: 1px solid #f9d99a40;
+  border-radius: 30px;
+  background: rgba(15, 19, 26, 0.7);
+  transition:
+    background 0.3s ease,
+    border-color 0.3s ease;
+}
+#music:hover #music-label {
+  border-color: #f9d99a99;
+  background: rgba(100, 67, 25, 0.4);
+}
+#music .music-wave {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 12px;
+  gap: 3px;
+  opacity: 0;
+  transition: opacity 0.4s ease;
+}
+#music .music-wave i {
+  display: block;
+  width: 2px;
+  height: 4px;
+  border-radius: 3px;
+  background: linear-gradient(to top, #b47a2f, #fff0bf);
+  box-shadow: 0 0 5px #ffd68955;
+  animation: musicWave 0.8s ease-in-out infinite alternate;
+  animation-play-state: paused;
+}
+#music .music-wave i:nth-child(1) {
+  animation-delay: -0.1s;
+}
+#music .music-wave i:nth-child(2) {
+  animation-delay: -0.5s;
+}
+#music .music-wave i:nth-child(3) {
+  animation-delay: -0.3s;
+}
+#music .music-wave i:nth-child(4) {
+  animation-delay: -0.7s;
+}
+#music .music-wave i:nth-child(5) {
+  animation-delay: -0.4s;
+}
+#music .music-wave i:nth-child(6) {
+  animation-delay: -0.6s;
+}
+#music .music-wave i:nth-child(7) {
+  animation-delay: -0.2s;
+}
+#music[aria-pressed="true"] .music-wave {
+  opacity: 1;
+}
+#music[aria-pressed="true"] .music-wave i {
+  animation-play-state: running;
+}
+@keyframes musicWave {
+  from {
+    height: 3px;
+  }
+  to {
+    height: 15px;
+  }
+}
+/* TIEU DE */
+.hero {
+  position: fixed;
+  z-index: 2;
+  top: clamp(73px, 10vh, 116px);
+  left: 0;
+  right: 0;
+  text-align: center;
+  pointer-events: none;
+}
+.eyebrow {
+  margin: 0 0 4px;
+  font-size: 9px;
+  letter-spacing: 0.36em;
+  color: #e3c895;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+}
+.eyebrow span {
+  width: 25px;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, #bca278);
+}
+.eyebrow span:last-child {
+  transform: rotate(180deg);
+}
+h1 {
+  font-family: Georgia, "Times New Roman", serif;
+  font-style: italic;
+  font-weight: 400;
+  font-size: clamp(42px, 7vw, 104px);
+  letter-spacing: -0.075em;
+  line-height: 1.04;
+  margin: 0;
+  color: #fff0d2;
+  text-shadow:
+    0 0 18px #ffcf734d,
+    0 0 65px #f4a84b33;
+}
+.word {
+  display: inline-block;
+  white-space: nowrap;
+}
+.letter {
+  display: inline-block;
+}
+.subtitle {
+  font-size: clamp(11px, 1.3vw, 15px);
+  letter-spacing: 0.025em;
+  color: #a9b8c3;
+  margin: 11px 12px 0;
+}
+/* CHU THICH HOP QUA */
+.scene-caption {
+  position: fixed;
+  z-index: 2;
+  bottom: 132px;
+  left: clamp(18px, 4vw, 64px);
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  pointer-events: none;
+}
+.tiny-star {
+  color: var(--gold);
+  font-size: 20px;
+  text-shadow: 0 0 10px #ffd684;
+}
+.scene-caption strong {
+  display: block;
+  font-size: 12px;
+  font-weight: 600;
+}
+.scene-caption small {
+  display: block;
+  color: #9cabb6;
+  font-size: 11px;
+  margin-top: 3px;
+}
+/* DIEU KHIEN */
+.bottom {
+  position: fixed;
+  z-index: 3;
+  bottom: max(14px, env(safe-area-inset-bottom));
+  left: 50%;
+  transform: translateX(-50%);
+  width: max-content;
+  max-width: calc(100% - 20px);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  pointer-events: none;
+}
+.controls {
+  display: flex;
+  border-radius: 18px;
+  padding: 4px;
+  gap: 3px;
+  pointer-events: auto;
+}
+.controls button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 43px;
+  padding: 8px 15px;
+  border: 1px solid transparent;
+  border-radius: 13px;
+  background: transparent;
+  color: #e2e9ed;
+  font-size: 12px;
+  white-space: nowrap;
+  transition:
+    background 0.2s,
+    border-color 0.2s,
+    color 0.2s;
+}
+.controls button:hover {
+  background: #ffffff10;
+  border-color: #d5bd8633;
+  color: var(--gold);
+}
+.controls button[aria-pressed="false"] {
+  color: #83929f;
+}
+.control-icon {
+  font-size: 19px;
+  color: #e9cf9b;
+  line-height: 1;
+}
+.palette-icon {
+  color: #7ce1b1;
+}
+.hint {
+  font-size: 10px;
+  color: #8999a7;
+  margin: 0;
+  text-align: center;
+}
+.gift-picker {
+  display: flex;
+  gap: 6px;
+  pointer-events: auto;
+}
+.gift-picker button {
+  width: 30px;
+  height: 28px;
+  border-radius: 9px;
+  border: 1px solid #e7ce9740;
+  background: #071422cc;
+  font-size: 12px;
+  transition:
+    transform 0.2s,
+    border-color 0.2s;
+}
+.gift-picker button:hover {
+  transform: translateY(-3px);
+  border-color: var(--gold);
+}
+/* LOADING VA LOI */
+#loading,
+#fatal {
+  position: fixed;
+  inset: 0;
+  z-index: 20;
+  background: #07101d;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 28px;
+}
+#loading p {
+  color: var(--gold);
+  font-family: Georgia, serif;
+  font-size: 20px;
+  margin: 12px 0 5px;
+}
+#loading small {
+  font-size: 10px;
+  letter-spacing: 0.2em;
+  color: #7f97ab;
+}
+.loader-star {
+  font-size: 70px;
+  color: var(--gold);
+  animation: loader 1.6s ease-in-out infinite;
+  text-shadow: 0 0 28px #ffd58a;
+}
+@keyframes loader {
+  50% {
+    opacity: 0.35;
+    transform: scale(0.8) rotate(45deg);
+  }
+}
+#fatal p {
+  max-width: 500px;
+  color: var(--muted);
+}
+#fatal button {
+  padding: 10px 22px;
+  border-radius: 10px;
+  background: #483824;
+  border: 1px solid #b49359;
+}
+/* TOAST */
+#toast {
+  position: fixed;
+  z-index: 7;
+  left: 50%;
+  bottom: 150px;
+  transform: translateX(-50%);
+  background: #13273bea;
+  border: 1px solid #f5d18a55;
+  color: #f9e1b7;
+  border-radius: 12px;
+  padding: 10px 18px;
+  font-size: 12px;
+  max-width: 90vw;
+  text-align: center;
+  opacity: 0;
+  pointer-events: none;
+}
+/* THIEP CHUC MUNG */
+#wish-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 10;
+  display: grid;
+  place-items: center;
+  padding: 16px;
+  background: rgba(2, 8, 19, 0.65);
+  backdrop-filter: blur(5px);
+  -webkit-backdrop-filter: blur(5px);
+}
+#wish-card {
+  position: relative;
+  width: min(100%, 460px);
+  max-height: calc(100dvh - 32px);
+  overflow: auto;
+  overscroll-behavior: contain;
+  text-align: center;
+  padding: 34px 30px 20px;
+  border: 1px solid #f8cd80;
+  border-radius: 24px;
+  background:
+    radial-gradient(ellipse at 50% 0, #8a2940 0%, transparent 70%),
+    linear-gradient(145deg, #531b2e, #280f23 75%);
+  box-shadow:
+    0 0 35px #edb85c44,
+    inset 0 0 40px #f4c06b12,
+    0 24px 80px #0009;
+  outline: none;
+}
+#wish-card::before {
+  content: "";
+  position: absolute;
+  inset: 7px;
+  border: 1px solid #f6ce8255;
+  border-radius: 18px;
+  pointer-events: none;
+}
+.close {
+  position: absolute;
+  right: 13px;
+  top: 12px;
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  border: 1px solid #f2d5a04d;
+  background: #ffffff0a;
+  font-size: 24px;
+  line-height: 1;
+  color: #f7ddaa;
+}
+.close:hover {
+  background: #ffffff20;
+}
+.card-top {
+  font-size: 25px;
+  color: #ffd998;
+  text-shadow: 0 0 12px #f8b849;
+}
+.card-kicker {
+  font-size: 10px;
+  letter-spacing: 0.28em;
+  color: #e9ba86;
+  margin: 18px 0 5px;
+}
+#wish-title {
+  font:
+    italic 42px/1.12 Georgia,
+    serif;
+  color: #ffeac4;
+  margin: 0;
+  letter-spacing: -0.045em;
+  text-shadow: 0 0 14px #ffcc6d55;
+}
+.card-line {
+  color: #ffda99;
+  margin: 13px auto;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+}
+.card-line::before,
+.card-line::after {
+  content: "";
+  width: 65px;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, #d4aa6c);
+}
+.card-line::after {
+  transform: rotate(180deg);
+}
+#wish-text {
+  color: #fff5ea;
+  font-size: 19px;
+  line-height: 1.65;
+  font-weight: 500;
+  min-height: 124px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 10px 0;
+  white-space: pre-wrap;
+}
+.card-sign {
+  font:
+    italic 15px Georgia,
+    serif;
+  color: #e5bf90;
+  margin: 10px 0 22px;
+}
+.card-actions {
+  display: grid;
+  gap: 7px;
+}
+.card-actions button {
+  border: 1px solid #e4b96d66;
+  border-radius: 12px;
+  background: #ffffff09;
+  color: #ffe9c5;
+  padding: 11px 10px;
+  font-size: 13px;
+}
+.card-actions button:first-child {
+  background: linear-gradient(110deg, #f9d18b, #e9b66a);
+  color: #391b23;
+  font-weight: 700;
+  border-color: #ffd78f;
+}
+.card-actions button:hover {
+  filter: brightness(1.13);
+}
+#card-status {
+  height: 16px;
+  color: #ffdd9e;
+  font-size: 11px;
+  margin: 9px 0 0;
+}
+.card-stars {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+.card-stars span {
+  position: absolute;
+  color: #ffdf99;
+  text-shadow: 0 0 12px #ffbf5a;
+  animation: card-float var(--dur) ease-in-out infinite alternate;
+  animation-delay: var(--delay);
+}
+@keyframes card-float {
+  to {
+    transform: translate(12px, -45px) rotate(35deg);
+    opacity: 0.2;
+  }
+}
+/* YOUTUBE AN GIAO DIEN, KHONG DISPLAY NONE KHI DANG PHAT */
+.youtube-music {
+  position: fixed !important;
+  z-index: 4;
+  top: -9999px !important;
+  left: -9999px !important;
+  right: auto !important;
+  bottom: auto !important;
+  width: 1px !important;
+  height: 1px !important;
+  padding: 0 !important;
+  margin: 0 !important;
+  border: 0 !important;
+  border-radius: 0 !important;
+  background: transparent !important;
+  box-shadow: none !important;
+  opacity: 0 !important;
+  visibility: visible !important;
+  overflow: hidden !important;
+  pointer-events: none !important;
+}
+.youtube-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 0 4px 7px;
+  color: var(--gold);
+  font-size: 12px;
+}
+.youtube-head button {
+  background: transparent;
+  border: 1px solid #e7d4ab33;
+  border-radius: 50%;
+  width: 27px;
+  height: 27px;
+  line-height: 1;
+  font-size: 20px;
+}
+.youtube-head button:hover {
+  color: var(--gold);
+  background: #ffffff10;
+}
+.youtube-music iframe,
+.youtube-music #youtube-player {
+  display: block;
+  width: 200px;
+  min-width: 200px;
+  height: 200px;
+  min-height: 200px;
+  border: 0;
+  border-radius: 8px;
+  opacity: 0;
+  pointer-events: none;
+}
+.youtube-music p,
+.youtube-music a {
+  font-size: 11px;
+  color: var(--muted);
+  margin: 5px 4px;
+}
+.youtube-music a {
+  color: var(--gold);
+}
+.youtube-music[hidden] {
+  display: none !important;
+}
+/* SANTA MAGIC FLIGHT - PHAN MOI GIU NGUYEN */
+#noel-flight-layer {
+  position: fixed;
+  inset: 0;
+  z-index: 2;
+  overflow: hidden;
+  pointer-events: none;
+  user-select: none;
+}
+#noel-flight {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: clamp(280px, 46vw, 650px);
+  aspect-ratio: 3/1;
+  transform-origin: center;
+  will-change: transform;
+  z-index: 2;
+}
+#noel-sprite {
+  position: relative;
+  z-index: 3;
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  pointer-events: none;
+  user-select: none;
+  -webkit-user-drag: none;
+  opacity: 0.95;
+  filter: brightness(0.6) contrast(1.25) drop-shadow(0 0 1px #ffcf80)
+    drop-shadow(0 0 4px #ffbb4440);
+}
+/* TRAIL CU DUOC GIU LAI NHUNG TAT THEO BAN MOI */
+.noel-magic-trail {
+  position: absolute;
+  z-index: 1;
+  left: -46%;
+  top: 60%;
+  width: 58%;
+  height: 38%;
+  pointer-events: none;
+  transform: rotate(-8deg);
+  transform-origin: right center;
+  display: none !important;
+}
+.noel-trail-core {
+  position: absolute;
+  top: 48%;
+  right: 0;
+  width: 100%;
+  height: 8px;
+  border-radius: 50%;
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    #d6941d10 12%,
+    #f5bc4540 35%,
+    #ffca6570 60%,
+    #ffe3a9c0 85%,
+    #fff6d8 100%
+  );
+  box-shadow:
+    0 0 10px #ffce6b66,
+    0 0 25px #ffb13b44;
+  filter: blur(3px);
+  animation: noelTrailPulse 2s ease-in-out infinite;
+}
+@keyframes noelTrailPulse {
+  0%,
+  100% {
+    opacity: 0.65;
+  }
+  50% {
+    opacity: 1;
+  }
+}
+.noel-trail-ribbon {
+  position: absolute;
+  right: 0;
+  width: 100%;
+  height: 60%;
+  border-radius: 50%;
+  border-bottom: 2px solid transparent;
+  transform-origin: right center;
+  opacity: 0.7;
+}
+.ribbon-one {
+  top: -5%;
+  border-bottom-color: #ffdb91;
+  box-shadow: 0 5px 9px -5px #ffcf72;
+  animation: noelRibbonOne 2.8s ease-in-out infinite;
+}
+.ribbon-two {
+  top: 16%;
+  width: 87%;
+  border-bottom-color: #eeb14a;
+  box-shadow: 0 5px 12px -5px #ffb441;
+  animation: noelRibbonTwo 3.2s ease-in-out infinite;
+}
+.ribbon-three {
+  top: 35%;
+  width: 70%;
+  border-bottom-color: #fff0c0;
+  box-shadow: 0 5px 8px -5px #ffe3a3;
+  animation: noelRibbonThree 2.4s ease-in-out infinite;
+}
+@keyframes noelRibbonOne {
+  0%,
+  100% {
+    transform: rotate(-4deg) scaleY(0.8);
+    opacity: 0.5;
+  }
+  50% {
+    transform: rotate(4deg) scaleY(1.25);
+    opacity: 0.9;
+  }
+}
+@keyframes noelRibbonTwo {
+  0%,
+  100% {
+    transform: rotate(4deg) scaleY(1.1);
+  }
+  50% {
+    transform: rotate(-5deg) scaleY(0.7);
+  }
+}
+@keyframes noelRibbonThree {
+  0%,
+  100% {
+    transform: rotate(-2deg);
+    opacity: 0.4;
+  }
+  50% {
+    transform: rotate(8deg);
+    opacity: 0.9;
+  }
+}
+#noel-particles {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+.noel-spark {
+  position: absolute;
+  right: 0;
+  top: var(--spark-y);
+  width: var(--spark-size);
+  height: var(--spark-size);
+  border-radius: 50%;
+  background: #fff2c5;
+  box-shadow:
+    0 0 5px #fff0ba,
+    0 0 10px #ffcd65,
+    0 0 20px #ffad3555;
+  opacity: 0;
+  animation: noelSparkFly var(--spark-duration) linear infinite;
+  animation-delay: var(--spark-delay);
+}
+@keyframes noelSparkFly {
+  0% {
+    transform: translate3d(0, 0, 0) scale(0.4);
+    opacity: 0;
+  }
+  12% {
+    opacity: 1;
+  }
+  45% {
+    opacity: 0.85;
+  }
+  100% {
+    transform: translate3d(var(--spark-distance), var(--spark-drift), 0)
+      scale(0.08);
+    opacity: 0;
+  }
+}
+.noel-spark:nth-child(5n) {
+  border-radius: 0;
+  clip-path: polygon(
+    50% 0%,
+    60% 40%,
+    100% 50%,
+    60% 60%,
+    50% 100%,
+    40% 60%,
+    0% 50%,
+    40% 40%
+  );
+  background: #fff5d6;
+}
+#noel-flight.passing-tree .noel-trail-core {
+  box-shadow:
+    0 0 12px #ffe5ae99,
+    0 0 30px #ffc95b77;
+}
+/* GOLDEN & CRIMSON STARDUST - PHAN MOI GIU NGUYEN */
+#noel-stardust {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  width: 100%;
+  height: 100%;
+  display: block;
+  pointer-events: none;
+  user-select: none;
+}
+#noel-flight.passing-tree #noel-sprite {
+  filter: brightness(0.65) contrast(1.25) drop-shadow(0 0 2px #ffe2a5)
+    drop-shadow(0 0 8px #ffbc5060);
+}
+/* RESPONSIVE TABLET */
+@media (max-width: 1000px) {
+  #music.real-turntable-player {
+    width: 210px;
+  }
+  #music .player-title {
+    font-size: 12px;
+  }
+}
+@media (max-width: 768px) {
+  #music.real-turntable-player {
+    width: 175px;
+    gap: 5px;
+  }
+  #music .player-title {
+    font-size: 11px;
+  }
+  #music .player-artist {
+    font-size: 8px;
+  }
+  #music .music-note {
+    font-size: 15px;
+  }
+  #noel-flight {
+    width: clamp(230px, 62vw, 420px);
+  }
+  .noel-trail-core {
+    height: 5px;
+  }
+}
+/* RESPONSIVE DIEN THOAI */
+@media (max-width: 650px) {
+  .topbar {
+    top: max(13px, env(safe-area-inset-top));
+    left: 15px;
+    right: 15px;
+  }
+  .brand {
+    font-size: 9px;
+    gap: 6px;
+  }
+  .brand small {
+    font-size: 7px;
+  }
+  .brand-icon {
+    font-size: 27px;
+  }
+  #music.real-turntable-player {
+    width: 100px;
+    right: 15px;
+    bottom: 100px;
+    gap: 4px;
+  }
+  #music .player-title,
+  #music .player-artist {
+    display: none;
+  }
+  #music .music-indicator {
+    width: 20px;
+    height: 20px;
+    right: 6px;
+    bottom: 6px;
+    font-size: 9px;
+  }
+  #music .music-note {
+    font-size: 14px;
+  }
+  #music .music-wave {
+    height: 12px;
+  }
+  .hero {
+    top: clamp(160px, 24vh, 210px);
+  }
+  h1 {
+    font-size: clamp(37px, 10vw, 60px);
+  }
+  .eyebrow {
+    font-size: 8px;
+    letter-spacing: 0.21em;
+  }
+  .subtitle {
+    margin-top: 7px;
+  }
+  .scene-caption {
+    display: none;
+  }
+  .controls button {
+    padding: 6px 9px;
+    min-height: 42px;
+    gap: 4px;
+    font-size: 11px;
+  }
+  .control-icon {
+    font-size: 17px;
+  }
+  .controls {
+    gap: 0;
+    border-radius: 15px;
+  }
+  .gift-picker button {
+    width: 27px;
+    height: 26px;
+  }
+  .hint {
+    font-size: 9px;
+  }
+  .bottom {
+    gap: 6px;
+  }
+  #wish-card {
+    padding: 28px 20px 16px;
+  }
+  #wish-title {
+    font-size: 36px;
+  }
+  #wish-text {
+    font-size: 17px;
+    min-height: 100px;
+  }
+}
+@media (max-width: 520px) {
+  #music.real-turntable-player {
+    width: 100px;
+  }
+  #music .player-title,
+  #music .player-artist {
+    display: none;
+  }
+  .hero {
+    top: 135px;
+  }
+  #music .turntable-photo {
+    border-radius: 9px;
+  }
+  #music .music-wave {
+    height: 12px;
+  }
+  #noel-flight {
+    width: 260px;
+  }
+  .noel-magic-trail {
+    height: 28%;
+  }
+}
+/* MAN HINH THAP */
+@media (max-height: 550px) {
+  .hero {
+    top: 42px;
+  }
+  h1 {
+    font-size: clamp(30px, 6vw, 55px);
+  }
+  .subtitle,
+  .scene-caption {
+    display: none;
+  }
+  .topbar {
+    top: 8px;
+  }
+  #music.real-turntable-player {
+    width: 90px;
+    bottom: 60px;
+  }
+  #music .player-title,
+  #music .player-artist,
+  #music .music-wave {
+    display: none !important;
+  }
+  .bottom {
+    bottom: 6px;
+  }
+  .gift-picker {
+    gap: 4px;
+  }
+  .controls button {
+    min-height: 33px;
+    padding: 4px 10px;
+  }
+  #wish-card {
+    padding-top: 22px;
+  }
+  #wish-text {
+    min-height: 70px;
+    font-size: 15px;
+  }
+  .card-sign {
+    margin: 5px 0 10px;
+  }
+  .card-top {
+    font-size: 18px;
+  }
+  .card-kicker {
+    margin: 7px 0 3px;
+  }
+  .card-line {
+    margin: 5px auto;
+  }
+}
+/* GIAM CHUYEN DONG */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    animation-duration: 0.001s !important;
+    transition-duration: 0.001s !important;
+  }
+  #music .vinyl-rotation,
+  #music .record-reflection,
+  #music .music-note,
+  #music .music-wave i {
+    animation: none !important;
+  }
+  #music.real-turntable-player {
+    transition: none;
+  }
+  #noel-flight-layer {
+    display: none !important;
+  }
+}

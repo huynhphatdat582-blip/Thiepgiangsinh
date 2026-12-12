@@ -1,0 +1,642 @@
+<!doctype html>
+<html lang="vi">
+  <head>
+    <meta charset="UTF-8" />
+
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1, viewport-fit=cover"
+    />
+
+    <meta name="theme-color" content="#060c19" />
+
+    <meta
+      name="description"
+      content="Cây thông Giáng sinh 3D kỳ diệu, tuyết và những món quà chứa lời chúc yêu thương."
+    />
+
+    <title>Christmas Magic — Một mùa đông diệu kỳ</title>
+
+    <link rel="stylesheet" href="/src/style.css" />
+    <link rel="stylesheet" href="/src/book-card.css" />
+  </head>
+
+  <body>
+    <!-- =====================================
+       KHÔNG GIAN GIÁNG SINH 3D
+  ====================================== -->
+
+    <div id="world" aria-label="Cảnh Giáng sinh 3D tương tác"></div>
+
+    <div class="vignette" aria-hidden="true"></div>
+
+    <!-- =====================================
+       ÔNG GIÀ NOEL VÀ ĐOÀN XE TUẦN LỘC
+  ====================================== -->
+
+    <div id="noel-flight-layer" aria-hidden="true" hidden>
+      <!-- Canvas bụi sao vàng đỏ -->
+      <canvas id="noel-stardust"></canvas>
+
+      <div id="noel-flight">
+        <img
+          id="noel-sprite"
+          src="/images/onggianoel.gif"
+          alt=""
+          draggable="false"
+        />
+      </div>
+    </div>
+
+    <!-- =====================================
+       HEADER
+  ====================================== -->
+
+    <header class="topbar">
+      <div class="brand">
+        <span class="brand-icon">✧</span>
+
+        <span>
+          WINTER <b>WONDER</b>
+          <small>THE CHRISTMAS EXPERIENCE</small>
+        </span>
+      </div>
+
+      <!-- ===================================
+         MÁY PHÁT NHẠC ĐĨA THAN
+    ==================================== -->
+
+      <button
+        id="music"
+        class="real-turntable-player"
+        type="button"
+        aria-pressed="false"
+        aria-label="Bật hoặc tắt nhạc Giáng sinh"
+      >
+        <span class="turntable-visual">
+          <!-- Ảnh máy phát nhạc -->
+
+          <img
+            class="turntable-photo"
+            src="/images/gramophone-real.jpg"
+            alt="Máy phát đĩa than"
+            draggable="false"
+          />
+
+          <!-- ===============================
+             HIỆU ỨNG ĐĨA THAN XOAY
+        ================================ -->
+
+          <svg class="vinyl-overlay" viewBox="0 0 1662 928" aria-hidden="true">
+            <defs>
+              <clipPath id="vinyl-clip">
+                <ellipse cx="960" cy="484" rx="228" ry="96" />
+              </clipPath>
+
+              <linearGradient id="vinyl-light">
+                <stop offset="0%" stop-color="#ffffff" stop-opacity="0" />
+
+                <stop offset="50%" stop-color="#ffe6ae" stop-opacity=".35" />
+
+                <stop offset="100%" stop-color="#ffffff" stop-opacity="0" />
+              </linearGradient>
+            </defs>
+
+            <!-- Các đường vân trên đĩa -->
+
+            <g class="vinyl-grooves" clip-path="url(#vinyl-clip)">
+              <g transform="translate(960 484) scale(1 .421)">
+                <g class="vinyl-rotation">
+                  <circle
+                    r="220"
+                    fill="none"
+                    stroke="#ffffff"
+                    stroke-opacity=".08"
+                  />
+
+                  <circle
+                    r="205"
+                    fill="none"
+                    stroke="#ffffff"
+                    stroke-opacity=".12"
+                  />
+
+                  <circle
+                    r="190"
+                    fill="none"
+                    stroke="#ffffff"
+                    stroke-opacity=".08"
+                  />
+
+                  <circle
+                    r="175"
+                    fill="none"
+                    stroke="#ffffff"
+                    stroke-opacity=".10"
+                  />
+
+                  <circle
+                    r="160"
+                    fill="none"
+                    stroke="#ffffff"
+                    stroke-opacity=".08"
+                  />
+
+                  <circle
+                    r="145"
+                    fill="none"
+                    stroke="#ffffff"
+                    stroke-opacity=".12"
+                  />
+
+                  <circle
+                    r="130"
+                    fill="none"
+                    stroke="#ffffff"
+                    stroke-opacity=".08"
+                  />
+
+                  <circle
+                    r="115"
+                    fill="none"
+                    stroke="#ffffff"
+                    stroke-opacity=".10"
+                  />
+
+                  <circle
+                    r="100"
+                    fill="none"
+                    stroke="#ffffff"
+                    stroke-opacity=".08"
+                  />
+
+                  <circle
+                    r="85"
+                    fill="none"
+                    stroke="#ffffff"
+                    stroke-opacity=".12"
+                  />
+
+                  <!-- Ánh sáng xoay trên đĩa -->
+
+                  <path
+                    d="M0 -220 L40 -80 L-25 -80 Z"
+                    fill="#ffe5ac"
+                    opacity=".18"
+                  />
+
+                  <path
+                    d="M0 220 L-40 80 L25 80 Z"
+                    fill="#ffffff"
+                    opacity=".12"
+                  />
+                </g>
+              </g>
+            </g>
+
+            <!-- Ánh sáng phản chiếu -->
+
+            <g clip-path="url(#vinyl-clip)">
+              <rect
+                class="record-reflection"
+                x="850"
+                y="380"
+                width="160"
+                height="210"
+                fill="url(#vinyl-light)"
+              />
+            </g>
+          </svg>
+
+          <!-- ===============================
+             NỐT NHẠC BAY LÊN
+        ================================ -->
+
+          <span class="music-note note-1">♪</span>
+          <span class="music-note note-2">♫</span>
+          <span class="music-note note-3">♩</span>
+          <span class="music-note note-4">♬</span>
+
+          <!-- ===============================
+             BIỂU TƯỢNG PLAY / PAUSE
+        ================================ -->
+
+          <span class="music-indicator">
+            <span class="play-symbol">▶</span>
+
+            <span class="pause-symbol">Ⅱ</span>
+          </span>
+        </span>
+
+        <!-- =================================
+           THÔNG TIN BÀI NHẠC
+      ================================== -->
+
+        <span class="player-text">
+          <span class="player-title"> Christmas Music </span>
+
+          <span class="player-artist"> Merry Christmas </span>
+
+          <!-- Sóng âm chuyển động -->
+
+          <span class="music-wave" aria-hidden="true">
+            <i></i>
+            <i></i>
+            <i></i>
+            <i></i>
+            <i></i>
+            <i></i>
+            <i></i>
+          </span>
+
+          <span id="music-label"> Bật nhạc </span>
+        </span>
+      </button>
+    </header>
+
+    <!-- =====================================
+       TRÌNH PHÁT NHẠC YOUTUBE
+  ====================================== -->
+
+    <aside
+      id="youtube-panel"
+      class="youtube-music glass"
+      aria-label="Trình phát nhạc YouTube"
+      hidden
+    >
+      <div class="youtube-head">
+        <span>♫ Christmas Music</span>
+
+        <button
+          id="youtube-close"
+          type="button"
+          aria-label="Dừng nhạc và đóng trình phát"
+        >
+          ×
+        </button>
+      </div>
+
+      <div id="youtube-player"></div>
+
+      <p id="youtube-status" role="status">Đang tải YouTube…</p>
+
+      <a
+        href="https://www.youtube.com/watch?v=Y4gkFu1mQl8"
+        target="_blank"
+        rel="noopener noreferrer"
+      >
+        Mở trên YouTube ↗
+      </a>
+    </aside>
+
+    <!-- =====================================
+       TIÊU ĐỀ GIÁNG SINH
+  ====================================== -->
+
+    <main class="hero" aria-label="Lời chào Giáng sinh">
+      <p class="eyebrow">
+        <span></span>
+
+        A LITTLE CHRISTMAS MAGIC
+
+        <span></span>
+      </p>
+
+      <h1 id="headline" aria-label="Merry Christmas">
+        <span class="word" aria-hidden="true"> Merry </span>
+
+        <span class="word" aria-hidden="true"> Christmas </span>
+      </h1>
+
+      <p class="subtitle">Có một điều kỳ diệu đang chờ bạn khám phá.</p>
+    </main>
+
+    <!-- =====================================
+       HƯỚNG DẪN MỞ QUÀ
+  ====================================== -->
+
+    <aside class="scene-caption">
+      <span class="tiny-star">✦</span>
+
+      <div>
+        <strong> Món quà bí mật </strong>
+
+        <small> Chạm vào hộp quà để nhận lời chúc. </small>
+      </div>
+    </aside>
+
+    <!-- =====================================
+       THANH ĐIỀU KHIỂN
+  ====================================== -->
+
+    <footer class="bottom">
+      <!-- Nút chọn hộp quà -->
+
+      <div class="gift-picker" id="gift-picker" aria-label="Chọn hộp quà"></div>
+
+      <div class="controls glass" aria-label="Điều khiển cảnh 3D">
+        <!-- Nút bật tắt tuyết -->
+
+        <button id="snow" type="button" aria-pressed="true">
+          <span class="control-icon">❄</span>
+
+          <span>Tuyết</span>
+        </button>
+
+        <!-- Nút đổi màu cây thông -->
+
+        <button id="palette" type="button" title="Đổi màu đèn">
+          <span class="control-icon palette-icon"> ◉ </span>
+
+          <span id="palette-label"> Đèn: Noel </span>
+        </button>
+
+        <!-- Nút pháo hoa -->
+
+        <button id="fireworks" type="button">
+          <span class="control-icon">✺</span>
+
+          <span>Pháo hoa</span>
+        </button>
+
+        <!-- Nút reset -->
+
+        <button id="reset" type="button">
+          <span class="control-icon">↻</span>
+
+          <span>Reset</span>
+        </button>
+      </div>
+
+      <p class="hint">Kéo để xoay · Cuộn hoặc chụm hai ngón để thu phóng</p>
+    </footer>
+
+    <!-- =====================================
+       THÔNG BÁO TOAST
+  ====================================== -->
+
+    <div id="toast" role="status" aria-live="polite"></div>
+
+    <!-- =====================================
+       LOADING
+  ====================================== -->
+
+    <div id="loading" role="status">
+      <div class="loader-star">✧</div>
+
+      <p>Đang thắp sáng Giáng sinh…</p>
+
+      <small>Preparing a little magic</small>
+    </div>
+
+    <!-- =====================================
+       THÔNG BÁO LỖI
+  ====================================== -->
+
+    <div id="fatal" hidden role="alert">
+      <h2>Không thể khởi tạo cảnh 3D</h2>
+
+      <p id="fatal-text"></p>
+
+      <button type="button" onclick="location.reload()">Thử lại</button>
+    </div>
+
+    <!-- =====================================
+       THIỆP GIÁNG SINH QUYỂN SÁCH
+  ====================================== -->
+
+    <div id="wish-overlay" hidden>
+      <!-- Bụi sao xung quanh thiệp -->
+
+      <div class="card-stars" id="card-stars" aria-hidden="true"></div>
+
+      <!-- Khung hiển thị thiệp -->
+
+      <section
+        id="wish-card"
+        class="book-dialog"
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby="wish-title"
+        tabindex="-1"
+      >
+        <!-- Nút đóng thiệp -->
+
+        <button
+          class="close"
+          id="close-card"
+          type="button"
+          aria-label="Đóng thiệp"
+        >
+          ×
+        </button>
+
+        <!-- =================================
+           PHẦN THIỆP LƯU THÀNH ẢNH PNG
+      ================================== -->
+
+        <div class="book-card" id="export-card">
+          <!-- ===============================
+             TRANG TRÁI - ẢNH CÁ NHÂN
+        ================================ -->
+
+          <div class="book-page book-left">
+            <div class="book-page-inner">
+              <p class="book-kicker">A SPECIAL MEMORY</p>
+
+              <!-- Khung ảnh cá nhân -->
+
+              <div class="photo-frame" id="photo-upload-trigger">
+                <img id="photo-preview" alt="Ảnh kỷ niệm Giáng sinh" hidden />
+
+                <!-- Khi chưa chọn ảnh -->
+
+                <div class="photo-placeholder" id="photo-placeholder">
+                  <div class="photo-icon">📷</div>
+
+                  <strong> Thêm ảnh cá nhân </strong>
+
+                  <small> Nhấn để chọn ảnh từ máy </small>
+                </div>
+              </div>
+
+              <!-- Tên người nhận và người gửi -->
+
+              <div class="left-page-meta">
+                <p class="left-meta-label">Gửi đến</p>
+
+                <h3 id="recipient-preview">Người đặc biệt</h3>
+
+                <p class="left-meta-label">Người gửi</p>
+
+                <p id="sender-preview" class="sender-preview">
+                  Someone special
+                </p>
+              </div>
+            </div>
+          </div>
+
+          <!-- ===============================
+             GÁY QUYỂN SÁCH
+        ================================ -->
+
+          <div class="book-spine" aria-hidden="true"></div>
+
+          <!-- ===============================
+             TRANG PHẢI - LỜI CHÚC
+        ================================ -->
+
+          <div class="book-page book-right">
+            <div class="book-page-inner">
+              <!-- Trang trí đầu thiệp -->
+
+              <div class="card-top">✧ &nbsp; ❄ &nbsp; ✧</div>
+
+              <p class="card-kicker">A GIFT JUST FOR YOU</p>
+
+              <!-- Tiêu đề Merry Christmas -->
+
+              <h2 id="wish-title">
+                Merry<br />
+                Christmas
+              </h2>
+
+              <div class="card-line">✦</div>
+
+              <!-- Người nhận -->
+
+              <p class="book-recipient-line">
+                Gửi đến
+
+                <span id="recipient-preview-inline"> người đặc biệt </span>
+              </p>
+
+              <!-- Lời chúc -->
+
+              <p id="wish-text"></p>
+
+              <span id="wish-live" class="sr-only" aria-live="polite"></span>
+
+              <!-- Chữ ký người gửi -->
+
+              <p class="card-sign">
+                With love from
+
+                <span id="sender-preview-inline"> someone special </span>
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <!-- KẾT THÚC PHẦN THIỆP LƯU ẢNH -->
+
+        <!-- =================================
+           THANH CÔNG CỤ NẰM NGOÀI THIỆP
+      ================================== -->
+
+        <div class="book-toolbar">
+          <!-- Input chọn ảnh -->
+
+          <input id="photo-input" type="file" accept="image/*" hidden />
+
+          <!-- Nút chọn ảnh -->
+
+          <button id="choose-photo" type="button">🖼 Chọn ảnh</button>
+
+          <!-- Nhập tên người nhận -->
+
+          <input
+            id="recipient-name"
+            class="toolbar-input"
+            type="text"
+            maxlength="40"
+            placeholder="Tên người nhận"
+            aria-label="Tên người nhận"
+            autocomplete="off"
+          />
+
+          <!-- Nhập tên người gửi -->
+
+          <input
+            id="sender-name"
+            class="toolbar-input"
+            type="text"
+            maxlength="40"
+            placeholder="Người gửi"
+            aria-label="Tên người gửi"
+            autocomplete="off"
+          />
+
+          <!-- Nhận lời chúc khác -->
+
+          <button id="next-wish" type="button">🎁 Lời chúc khác</button>
+
+          <!-- Lưu ảnh thiệp -->
+
+          <button id="save-card" type="button">💾 Lưu ảnh thiệp</button>
+
+          <!-- Mở quà lần nữa -->
+
+          <button id="reopen-gift" type="button">✨ Mở quà lần nữa</button>
+
+          <!-- Tương thích với logic JavaScript cũ -->
+
+          <button id="copy-wish" type="button" tabindex="-1" hidden>
+            Sao chép
+          </button>
+        </div>
+
+        <!-- Trạng thái lưu ảnh -->
+
+        <p id="card-status" role="status" aria-live="polite"></p>
+      </section>
+    </div>
+
+    <!-- =====================================
+       XỬ LÝ LỖI TẢI SCRIPT
+  ====================================== -->
+
+    <script>
+      window.addEventListener(
+        "error",
+
+        function (event) {
+          if (
+            event.target &&
+            event.target.tagName === "SCRIPT" &&
+            !event.target.hasAttribute("data-youtube-script") &&
+            !/https?:\/\/[^/]*youtube(?:-nocookie)?\.com\//i.test(
+              event.target.src || "",
+            )
+          ) {
+            document.getElementById("loading").hidden = true;
+
+            document.getElementById("fatal").hidden = false;
+
+            document.getElementById("fatal-text").textContent =
+              "Không tải được mã nguồn. Hãy chạy npm install và npm run dev, sau đó tải lại trang.";
+          }
+        },
+
+        true,
+      );
+    </script>
+
+    <!-- =====================================
+       KHỞI CHẠY WEBSITE
+  ====================================== -->
+
+    <script type="module">
+      import("/src/main.js").catch((error) => {
+        console.error(error);
+
+        document.getElementById("loading").hidden = true;
+
+        document.getElementById("fatal").hidden = false;
+
+        document.getElementById("fatal-text").textContent =
+          "Không tải được thư viện hoặc mã nguồn: " + error.message;
+      });
+    </script>
+  </body>
+</html>
