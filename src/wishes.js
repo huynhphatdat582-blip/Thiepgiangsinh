@@ -998,16 +998,16 @@ export function createWishUI({ onClose, onReopen, onSound }) {
         ),
 
         document.fonts.load(
-          'italic 700 16px "Noto Serif"',
+          'italic 700 16px "Noto Serif"',  
           "Gửi đến người đặc biệt",
         ),
 
         document.fonts.load(
-          'italic 600 21px "Noto Serif"',
+          'italic 600 21px "Noto Serif"', 
           "Người gửi yêu thương",
         ),
       ]);
-
+  
       await document.fonts.ready;
 
       // Chỉ chụp quyển thiệp
