@@ -107,3 +107,5 @@ Nếu thay đổi mạnh chiều cao hoặc bán kính cây, hãy chỉnh camera
 Tất cả 8 module JS đã vượt qua `node --check`. Thuật toán chọn lời chúc được thử 200 lần, mỗi lần 2 vòng 36 lời chúc; không trùng trong vòng hoặc ngay giữa hai vòng. Môi trường tạo source không phân giải được npm Registry (`EAI_AGAIN`), nên chưa cài dependency, chưa chạy Vite build, chưa kiểm tra cảnh 3D bằng trình duyệt (Chromium trong môi trường này cũng không tạo được WebGL2 context), và chưa đo FPS thực tế. Hãy kiểm tra theo mục 1 và 2 trên máy của bạn.
 
 Tài liệu: https://v6.vite.dev/guide/ — https://threejs.org/docs/ — https://gsap.com/docs/v3/
+#   t h i e p - G i a n g - S i n h  
+ 
